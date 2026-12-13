@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>NAMIX | Company Profile & Equipment</title>
+
+  <style>
+    :root{
+      --bg:#0b1220; --card:rgba(18,26,43,.78); --text:#eaf0ff; --muted:#a7b3d6;
+      --accent:#4f8cff; --accent2:#2dd4bf; --danger:#ff5c7a; --border:rgba(255,255,255,.12);
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Arial, "Noto Sans Arabic", sans-serif;
+      background: linear-gradient(180deg,#0b1220 0%, #070b14 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .top{
+      padding:18px 16px; border-bottom:1px solid var(--border);
+      background: rgba(11,18,32,.55);
+      position: sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+    }
+    .top .row{display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1150px; margin:0 auto;}
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(79,140,255,.9), rgba(45,212,191,.85));
+      display:flex; align-items:center; justify-content:center;
+      box-shadow: var(--shadow);
+      font-weight:900; letter-spacing:.2px;
+    }
+    .brand h1{font-size:16px; margin:0; line-height:1.2}
+    .brand p{margin:2px 0 0; color:var(--muted); font-size:12px}
+    .nav{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .nav a{
+      text-decoration:none; padding:8px 10px; border:1px solid transparent; border-radius:999px;
+      color:var(--muted);
+    }
+    .nav a:hover{border-color:var(--border); background:rgba(255,255,255,.04); color:var(--text);}
+    .wrap{max-width:1150px; margin:22px auto; padding:0 14px 48px;}
+    .hero{
+      padding:18px; background:
+        radial-gradient(900px 300px at 20% 0%, rgba(79,140,255,.22), transparent 50%),
+        radial-gradient(700px 260px at 85% 10%, rgba(45,212,191,.18), transparent 55%);
+      border:1px solid var(--border); border-radius:18px; box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero .grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:16px; align-items:start;}
+    @media(max-width:900px){ .hero .grid{grid-template-columns:1fr;} }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border:1px solid var(--border);
+      border-radius:999px; color:var(--muted); background:rgba(255,255,255,.04);
+      font-size:12px; margin-bottom:10px;
+    }
+    .badge i{
+      width:10px; height:10px; border-radius:50%; background: var(--accent2); display:inline-block;
+    }
+    .hero h2{margin:0 0 10px; font-size:22px}
+    .hero p{margin:8px 0; color:var(--muted); line-height:1.9; font-size:14px}
+    .kpis{
+      display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px;
+    }
+    .kpi{
+      background:rgba(0,0,0,.18);
+      border:1px solid var(--border); border-radius:14px; padding:12px;
+    }
+    .kpi .num{font-size:20px; font-weight:900}
+    .kpi .lab{color:var(--muted); margin-top:4px; font-size:12px; line-height:1.5}
+
+    .section{margin-top:16px;}
+    .section h3{
+      margin:0 0 10px; font-size:16px; color:var(--text);
+    }
+    .cards{display:grid; grid-template-columns: 1fr; gap:14px;}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:14px;
+      box-shadow: var(--shadow);
+    }
+
+    .split{display:grid; grid-template-columns: 1.1fr .9fr; gap:14px; align-items:start;}
+    @media(max-width:900px){ .split{grid-template-columns:1fr;} }
+
+    .taglist{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+    .tag{
+      border:1px solid var(--border);
+      border-radius:999px;
+      padding:7px 10px;
+      color:var(--muted);
+      font-size:12px;
+      background: rgba(255,255,255,.03);
+    }
+
+    /* Equipment */
+    label{display:block; font-size:12px; color:var(--muted); margin:10px 0 6px}
+    input, select, textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.22);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:92px; resize:vertical;}
+    button{
+      border:none; border-radius:12px; cursor:pointer; padding:10px 12px;
+      font-weight:800;
+      background: var(--accent);
+      color:white;
+    }
+    button.secondary{
+      background: rgba(79,140,255,.14);
+      border:1px solid var(--border);
+      color:var(--text);
+      font-weight:700;
+    }
+    button.danger{
+      background: rgba(255,92,122,.18);
+      border:1px solid rgba(255,92,122,.35);
+      color:var(--text);
+    }
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .row > *{flex:1}
+    .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px}
+    .toolbar .pill{
+      padding:8px 12px; border:1px solid var(--border); border-radius:999px; color:var(--muted); background:rgba(255,255,255,.03);
+      font-size:12px; font-weight:800;
+    }
+    .toolbar input{flex:1; min-width:220px}
+    table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px;}
+    th,td{padding:10px; border-bottom:1px solid var(--border); font-size:13px; text-align:right;}
+    th{color:var(--muted); font-weight:900; background: rgba(0,0,0,.20)}
+    tr:hover td{background:rgba(79,140,255,.07)}
+    .tableWrap{max-height:520px; overflow:auto; border-radius:14px; border:1px solid rgba(255,255,255,.06);}
+    .muted{color:var(--muted); font-size:12px; line-height:1.7}
+    .notice{
+      border:1px dashed var(--border);
+      border-radius:14px;
+      padding:10px 12px;
+      color:var(--muted);
+      background: rgba(0,0,0,.15);
+      font-size:12px;
+      margin-top:10px;
+    }
+    .twoCols{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px;}
+    @media(max-width:900px){ .twoCols{grid-template-columns:1fr;} }
+
+    .contactGrid{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px;}
+    @media(max-width:900px){ .contactGrid{grid-template-columns:1fr;} }
+    .kv{background:rgba(0,0,0,.18); border:1px solid var(--border); border-radius:14px; padding:12px;}
+    .kv .k{color:var(--muted); font-size:12px}
+    .kv .v{margin-top:6px; font-weight:900}
+    .footer{
+      margin-top:18px; padding:14px; color:var(--muted);
+      border-top:1px solid var(--border);
+      text-align:center; font-size:12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top">
+    <div class="row">
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <h1>NAMIX CONCRETE FACTORY</h1>
+          <p>Namixfactory • جاهزة للصفحة التعريفية + معدات قابلة للتعديل</p>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="#profile">الملف التعريفي</a>
+        <a href="#equipment">قائمة المعدات</a>
+        <a href="#contact">التواصل</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge"><i></i> شركة تصنيع الخرسانة الجاهزة • المدينة المنورة</div>
+      <div class="grid">
+        <div>
+          <h2>مصنع نعيم للبناء للخرسانة الجاهزة (NAMIX)</h2>
+          <p>
+            تأسس مصنع نعيم للبناء كفرع من شركة النعيم للمقاولات المحدودة منذ عام 2013،
+            ويقوم بتوريد الخرسانة الجاهزة لمشاريع الشركة داخل وخارج المدينة المنورة
+            وتشمل الكباري والقصور والجسور والمباني السكنية والفنادق.
+          </p>
+          <p>
+            يعتمد المصنع على أحدث المعدات والطاقة الإنتاجية الكبيرة، مع وجود قسم
+            ضبط جودة ومعمل مواد يضمنان الالتزام بالمواصفات والمعايير من مرحلة اختيار
+            المواد وحتى الاختبارات والتسليم في مواقع الصب.
+          </p>
+
+          <div class="taglist">
+            <span class="tag">مدى وصول مضخات حتى 66 متر</span>
+            <span class="tag">قدرة توريد لمسافات طويلة</span>
+            <span class="tag">معمل جودة ومعايرة دورية</span>
+            <span class="tag">إشراف جودة في كل عملية صب</span>
+            <span class="tag">فرق عمل مؤهلة</span>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="num">66</div>
+            <div class="lab">متر • أقصى مدى مضخة خرسانة</div>
+          </div>
+          <div class="kpi">
+            <div class="num">12</div>
+            <div class="lab">م3 • سعة شاحنات الخلط والنقل</div>
+          </div>
+          <div class="kpi">
+            <div class="num">480</div>
+            <div class="lab">م3/ساعة • طاقة إنتاج الخلطات</div>
+          </div>
+          <div class="kpi">
+            <div class="num">2013</div>
+            <div class="lab">تاريخ التأسيس</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="profile" class="section">
+      <div class="split">
+        <div class="card">
+          <h3>الملف التعريفي</h3>
+          <div class="muted">
+            مصنع نعيم للبناء للخرسانة الجاهزة (NAMIX) متخصص في تصنيع الخرسانة الجاهزة
+            وفق تقنيات عالية الجودة، ويقع ضمن المنطقة الصناعية بالمدينة المنورة.
+            يركز المصنع على جودة المنتج وإرضاء العميل من خلال الالتزام بالمواصفات
+            والمقاييس العالمية، وتقديم خدمة تسليم دقيقة وسريعة.
+          </div>
+          <div class="notice">
+            إذا تبي، أقدر أضيف لك صفحات داخلية/أقسام مثل: الشهادات، المخطط التنظيمي، وخطة ضبط الجودة
+            (حسب ملفاتك/صورك).
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>نبذة مختصرة (المزايا)</h3>
+          <ul class="muted" style="margin:0; padding:0 18px; line-height:2;">
+            <li>أحدث المعدات والآليات والخلطات والمضخات.</li>
+            <li>القدرة على توريد الخرسانة للمشاريع حسب الإجراءات التشغيلية.</li>
+            <li>إمكانية إعداد خلطات مخصصة حسب طلب العميل.</li>
+            <li>ضبط جودة ومعمل مواد لمتابعة الاختبارات قبل وبعد التسليم.</li>
+            <li>إشراف فني في مواقع الصب مع مضخات الخرسانة.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- EQUIPMENT -->
+    <div id="equipment" class="section">
+      <div class="card">
+        <h3 style="margin-bottom:6px;">قائمة المعدات (قابلة للتعديل والرفع)</h3>
+        <div class="muted">يمكنك إضافة/حذف/تعديل السجلات. البيانات تُحفظ داخل المتصفح. كما يمكنك رفع CSV أو تصدير CSV.</div>
+
+        <div class="split" style="margin-top:14px;">
+          <!-- Form -->
+          <div>
+            <h3 style="margin:0 0 10px;">إضافة سجل معدات</h3>
+
+            <label>الكمية</label>
+            <input id="eqQty" type="number" min="0" step="1" placeholder="مثال: 2"/>
+
+            <label>نوع/وصف المعدة</label>
+            <input id="eqName" placeholder="مثال: Central mixing Batching plant"/>
+
+            <label>الماركة/الشركة المصنعة (اختياري)</label>
+            <input id="eqBrand" placeholder="مثال: LIEBHERR / SCHWING"/>
+
+            <label>الطول/السعة/المواصفة (اختياري)</label>
+            <input id="eqSpec" placeholder="مثال: 66 m أو 12 m3 أو ..."/>
+
+            <label>ملاحظات (اختياري)</label>
+            <textarea id="eqNotes" placeholder="مثال: مضخة خرسانة بمدى وصول ..."></textarea>
+
+            <div class="row" style="margin-top:12px;">
+              <button id="addEq">إضافة/تحديث</button>
+              <button id="clearAll" class="danger" type="button">مسح الكل</button>
+            </div>
+
+            <div class="notice">
+              **مفتاح التحديث:** إذا أدخلت نفس (الاسم + الماركة + المواصفة) سيتم تحديث السجل بدل إضافة سجل جديد.
+            </div>
+          </div>
+
+          <!-- Upload & Table -->
+          <div>
+            <div class="toolbar">
+              <div class="pill" id="countPill">السجلات: 0</div>
+              <input id="search" placeholder="بحث في الاسم/الماركة/المواصفة..."/>
+              <button class="secondary" id="exportCsv" type="button">تصدير CSV</button>
+            </div>
+
+            <div class="twoCols" style="align-items:end;">
+              <div>
+                <label style="margin-top:0;">رفع CSV</label>
+                <input id="csvFile" type="file" accept=".csv,text/csv"/>
+                <div class="muted" style="margin-top:6px;">
+                  الأعمدة المطلوبة بالترتيب:
+                  <br/>qty,name,brand,spec,notes
+                </div>
+              </div>
+              <div>
+                <button class="secondary" id="uploadCsv" type="button" style="width:100%; margin-top:8px;">
+                  رفع ومعالجة CSV
+                </button>
+                <div class="muted" style="margin-top:8px;">
+                  مثال سطر:
+                  <br/>2,LIEBHERR Central mixing Batching plant,LIEBHERR,,""
+                </div>
+              </div>
+            </div>
+
+            <div class="tableWrap" style="margin-top:12px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الكمية</th>
+                    <th>اسم المعدة</th>
+                    <th>الماركة</th>
+                    <th>المواصفة</th>
+                    <th>ملاحظات</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+              </table>
+            </div>
+
+            <div id="status" class="muted" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="contact" class="section">
+      <div class="card">
+        <h3>التواصل</h3>
+
+        <div class="contactGrid" style="margin-top:12px;">
+          <div class="kv">
+            <div class="k">العنوان</div>
+            <div class="v">
+              المدينة المنورة - المنطقة الصناعية - طريق ينبع القديم
+              <div class="muted" style="margin-top:6px;">
+                حي أبو مرخّه - شارع عمرو بن فلان الأنصاري
+              </div>
+            </div>
+          </div>
+
+          <div class="kv">
+            <div class="k">الهاتف</div>
+            <div class="v">0148234444</div>
+          </div>
+
+          <div class="kv">
+            <div class="k">فاكس</div>
+            <div class="v">0148221700</div>
+          </div>
+
+          <div class="kv">
+            <div class="k">الجوال</div>
+            <div class="v">0595314444 - 0563358990</div>
+          </div>
+
+          <div class="kv">
+            <div class="k">البريد الإلكتروني</div>
+            <div class="v">namixfactory@gmail.com</div>
+          </div>
+
+          <div class="kv">
+            <div class="k">المواقع الاجتماعية</div>
+            <div class="v">
+              TikTok: namix.sa
+              <div class="muted" style="margin-top:6px;">Snapchat: namixsa</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">
+      تم إنشاء صفحة NAMIX Profile & Equipment حسب بيانات المصنع. 
+      <br/>يمكنني تعديلها حسب صورك/شعاراتك وإضافة شهادات/نماذج تدريب/تقارير.
+    </div>
+  </div>
+
+  <script>
+    // ---------- Equipment storage ----------
+    const STORAGE_KEY = "namix_equipment_v1";
+
+    function loadEquip(){
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch(e){ return []; }
+    }
+    function saveEquip(arr){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    }
+    function keyOf(r){
+      return [r.name, r.brand, r.spec].map(x => String(x ?? "").trim()).join("|");
+    }
+    function escapeHtml(s){
+      return String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;").replaceAll("'","&#039;");
+    }
+
+    // seed with provided equipment list if empty
+    function seedIfEmpty(){
+      const cur = loadEquip();
+      if(cur.length > 0) return;
+
+      const seed = [
+        {qty:2, name:"Central mixing Batching plant", brand:"O.CUOGHI", spec:"", notes:"محطة خلط مركزية كووجي"},
+        {qty:1, name:"Central mixing Batching plant", brand:"LIEBHERR", spec:"", notes:"محطة خلط مركزية ليبهير"},
+        {qty:1, name:"Central mixing Batching plant", brand:"KIFAH", spec:"", notes:"محطة خلط مركزية الكفاِح"},
+        {qty:2, name:"concrete pump", brand:"SCHWING", spec:"36 m", notes:"مضخة خرسانة شوينغ بطول 36 متر"},
+        {qty:2, name:"concrete pump", brand:"SCHWING", spec:"42 m", notes:"مضخة خرسانة شوينغ بطول 42 متر"},
+        {qty:1, name:"concrete pump", brand:"SCHWING", spec:"47 m", notes:"مضخة خرسانة شوينغ بطول 47 متر"},
+        {qty:1, name:"concrete pump", brand:"SCHWING", spec:"56 m", notes:"مضخة خرسانة شوينغ بطول 56 متر"},
+        {qty:1, name:"concrete pump", brand:"JUNJIN", spec:"37 m", notes:"مضخة خرسانة جونجين بطول 37 متر"},
+        {qty:1, name:"concrete pump", brand:"ZOOMLION", spec:"66 m", notes:"مضخة خرسانة زومليون بطول 66 متر"},
+        {qty:45, name:"Concrete Mixer Trucks", brand:"", spec:"12 m3", notes:"شاحنات خلط ونقل الخرسانة سعة 12 م3"},
+        {qty:4, name:"Loaders", brand:"Caterpillar", spec:"", notes:"شّيوﻻت نوع كاتر بلر"},
+        {qty:3, name:"Flake Ice Plant for Concrete Cooling", brand:"", spec:"", notes:"محطة إنتاج الثلج الرقائقي لتبريد الخرسانة"}
+      ];
+
+      // normalize keys
+      saveEquip(seed);
+    }
+
+    // ---------- CSV parse (simple, supports quotes a bit) ----------
+    function parseCSV(text){
+      // Minimal CSV parser: handles commas + quoted values.
+      const rows = [];
+      let cur = "", inQ = false, arr = [];
+      const pushCell = () => { arr.push(cur); cur = ""; };
+      for(let i=0;i<text.length;i++){
+        const ch = text[i];
+        if(ch === '"' ){
+          if(inQ && text[i+1] === '"'){ cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if(ch === ',' && !inQ){
+          pushCell();
+        } else if((ch === '\n' || ch === '\r') && !inQ){
+          if(ch === '\r' && text[i+1] === '\n') i++;
+          // end line
+          pushCell();
+          if(arr.some(x => String(x).trim() !== "")) rows.push(arr.map(x => String(x).trim()));
+          arr = [];
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      // last line
+      if(cur.length || arr.length){
+        pushCell();
+        if(arr.some(x => String(x).trim() !== "")) rows.push(arr.map(x => String(x).trim()));
+      }
+      return rows;
+    }
+
+    function normalizeRecord(obj){
+      const qty = Number(obj.qty);
+      const name = String(obj.name ?? "").trim();
+      const brand = String(obj.brand ?? "").trim();
+      const spec = String(obj.spec ?? "").trim();
+      const notes = String(obj.notes ?? "").trim();
+      if(!name) return null;
+      return { qty: Number.isFinite(qty) ? qty : 0, name, brand, spec, notes };
+    }
+
+    function render(){
+      const data = loadEquip();
+      const q = (document.getElementById("search").value || "").trim().toLowerCase();
+      const tbody = document.getElementById("tbody");
+      const countPill = document.getElementById("countPill");
+      const status = document.getElementById("status");
+
+      let filtered = data;
+      if(q){
+        filtered = data.filter(r =>
+          (r.name||"").toLowerCase().includes(q) ||
+          (r.brand||"").toLowerCase().includes(q) ||
+          (r.spec||"").toLowerCase().includes(q) ||
+          (r.notes||"").toLowerCase().includes(q)
+        );
+      }
+      countPill.textContent = "السجلات: " + data.length;
+
+      tbody.innerHTML = "";
+      if(filtered.length === 0){
+        tbody.innerHTML = `<tr><td colspan="6" class="muted">لا توجد نتائج.</td></tr>`;
+        status.textContent = q ? "لا توجد نتائج حسب البحث." : "";
+        return;
+      }
+      status.textContent = "";
+
+      filtered.forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(r.qty)}</td>
+          <td>${escapeHtml(r.name)}</td>
+          <td>${escapeHtml(r.brand)}</td>
+          <td>${escapeHtml(r.spec)}</td>
+          <td>${escapeHtml(r.notes)}</td>
+          <td>
+            <button class="danger" data-key="${escapeHtml(keyOf(r))}" style="padding:8px 10px;">
+              حذف
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function addOrUpdate(){
+      const qty = Number(document.getElementById("eqQty").value);
+      const name = document.getElementById("eqName").value.trim();
+      const brand = document.getElementById("eqBrand").value.trim();
+      const spec = document.getElementById("eqSpec").value.trim();
+      const notes = document.getElementById("eqNotes").value.trim();
+
+      if(!name){
+        alert("أدخل اسم المعدة.");
+        return;
+      }
+
+      const data = loadEquip();
+      const rec = normalizeRecord({qty, name, brand, spec, notes});
+      if(!rec) return;
+
+      const k = keyOf(rec);
+      const idx = data.findIndex(x => keyOf(x) === k);
+      if(idx >= 0) data[idx] = rec;
+      else data.push(rec);
+
+      saveEquip(data);
+      document.getElementById("eqQty").value = "";
+      document.getElementById("eqName").value = "";
+      document.getElementById("eqBrand").value = "";
+      document.getElementById("eqSpec").value = "";
+      document.getElementById("eqNotes").value = "";
+      render();
+    }
+
+    function clearAll(){
+      if(!confirm("تأكيد مسح جميع بيانات المعدات؟")) return;
+      saveEquip([]);
+      render();
+    }
+
+    async function uploadCSV(){
+      const fileInput = document.getElementById("csvFile");
+      const status = document.getElementById("status");
+      const file = fileInput.files && fileInput.files[0];
+      if(!file){ alert("اختر ملف CSV أولاً."); return; }
+
+      const text = await file.text();
+      const rows = parseCSV(text);
+
+      if(rows.length === 0){
+        alert("ملف CSV فارغ أو غير صحيح.");
+        return;
+      }
+
+      // detect header
+      const first = rows[0].map(x => String(x).toLowerCase());
+      const hasHeader = first.includes("qty") || first.includes("name");
+
+      let startIdx = hasHeader ? 1 : 0;
+
+      const data = loadEquip();
+      let added = 0, updated = 0, skipped = 0;
+
+      for(let i=startIdx;i<rows.length;i++){
+        const cols = rows[i];
+        // expect: qty,name,brand,spec,notes
+        const obj = {
+          qty: cols[0],
+          name: cols[1],
+          brand: cols[2],
+          spec: cols[3],
+          notes: cols[4]
+        };
+        const rec = normalizeRecord(obj);
+        if(!rec){ skipped++; continue; }
+
+        const k = keyOf(rec);
+        const idx = data.findIndex(x => keyOf(x) === k);
+        if(idx >= 0){ data[idx] = rec; updated++; }
+        else { data.push(rec); added++; }
+      }
+
+      saveEquip(data);
+      render();
+      status.textContent = `تم الاستيراد. مضافة: ${added} • محدثة: ${updated} • متجاهلة: ${skipped}`;
+      alert("تم استيراد البيانات بنجاح.");
+      fileInput.value = "";
+    }
+
+    function exportCSV(){
+      const data = loadEquip();
+      const header = ["qty","name","brand","spec","notes"];
+
+      const lines = [header.join(",")];
+      for(const r of data){
+        const row = [
+          String(r.qty ?? ""),
+          String(r.name ?? ""),
+          String(r.brand ?? ""),
+          String(r.spec ?? ""),
+          String(r.notes ?? "")
+        ].map(cell => {
+          const s = cell.replaceAll('"','""');
+          return (s.includes(",") || s.includes("\n") || s.includes('"')) ? `"${s}"` : s;
+        });
+        lines.push(row.join(","));
+      }
+
+      const blob = new Blob([lines.join("\n")], {type:"text/csv;charset=utf-8;"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "namix_equipment_export.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // init
+    seedIfEmpty();
+    render();
+
+    document.getElementById("addEq").addEventListener("click", addOrUpdate);
+    document.getElementById("clearAll").addEventListener("click", clearAll);
+    document.getElementById("uploadCsv").addEventListener("click", uploadCSV);
+    document.getElementById("exportCsv").addEventListener("click", exportCSV);
+    document.getElementById("search").addEventListener("input", render);
+
+    document.getElementById("tbody").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-key]");
+      if(!btn) return;
+      const k = btn.getAttribute("data-key");
+      const data = loadEquip().filter(x => keyOf(x) !== k);
+      saveEquip(data);
+      render();
+    });
+  </script>
+</body>
+</html>
