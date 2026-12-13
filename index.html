@@ -45,11 +45,24 @@ footer{background:#111a26;color:#9da8b5;text-align:center;padding:20px;font-size
 .profile-banner p{margin:4px 0 0;color:var(--muted);font-size:13px}.profile-actions{display:flex;gap:10px;flex-wrap:wrap}.profile-viewer{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}.profile-viewer iframe{display:block;width:100%;height:780px;border:0;background:#f2f2f2}.social-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.social-link{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #ffffff35;border-radius:8px;color:#fff;font-size:13px;font-weight:800;transition:.2s}.social-link:hover{background:#ffffff16;border-color:var(--gold2);color:var(--gold2);transform:translateY(-2px)}.social-link span{font-size:11px;opacity:.75;font-weight:500}.logo-img{object-fit:contain}
 @media(max-width:700px){.profile-viewer iframe{height:620px}.profile-banner{align-items:flex-start}.profile-actions{width:100%}.profile-actions .btn{flex:1}}
 
+
+.equipment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.equipment-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:.2s}
+.equipment-card:hover{transform:translateY(-3px);box-shadow:0 20px 45px #1722311c}
+.equipment-card img{display:block;width:100%;height:190px;object-fit:cover;background:#eee}
+.equipment-card .body{padding:16px 18px}
+.equipment-card h3{font-size:16px;margin:0 0 8px}
+.equipment-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.equipment-meta span{background:#f5f1ea;color:#77552e;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800}
+.equipment-card p{font-size:12px;color:var(--muted);margin:0}
+@media(max-width:850px){.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.equipment-grid{grid-template-columns:1fr}.equipment-card img{height:210px}}
+
 </style>
 </head>
 <body>
 <header><div class="container head">
-<a class="brand" href="#home"><img src="assets/namix-logo.png" alt="شعار NAMIX" class="logo-img"><span><strong>NAMIX</strong><small>CONCRETE FACTORY</small></span></a>
+<a class="brand" href="#home"><img src="assets/namix-logo.webp" alt="شعار NAMIX" class="logo-img"><span><strong>NAMIX</strong><small>CONCRETE FACTORY</small></span></a>
 <nav id="nav"><a href="#about">عن المصنع</a><a href="#equipment">المعدات والأسطول</a><a href="#company-profile">الملف التعريفي</a><a href="#quality">الجودة والاعتمادات</a><a href="#contact">تواصل معنا</a></nav>
 <a class="nav-cta" href="#contact">تواصل معنا</a><button class="menu" id="menu" aria-label="فتح القائمة">☰</button>
 </div></header>
@@ -59,7 +72,7 @@ footer{background:#111a26;color:#9da8b5;text-align:center;padding:20px;font-size
 <h1>نبني الثقة،<br><span>ونصنع أساس المستقبل.</span></h1>
 <p>مصنع نعيم للبناء للخرسانة الجاهزة (NAMIX)، شريككم في توريد الخرسانة للمشاريع السكنية والتجارية ومشاريع البنية التحتية، بخبرة تشغيلية ومعدات متخصصة واهتمام مستمر بالجودة.</p>
 <div class="hero-actions"><a class="btn" href="#equipment">استكشف أسطولنا</a><a class="btn light" href="#company-profile">الملف التعريفي</a></div></div>
-<div class="hero-logo"><img src="assets/namix-logo.png" alt="شعار مصنع NAMIX" class="logo-img"></div>
+<div class="hero-logo"><img src="assets/namix-logo.webp" alt="شعار مصنع NAMIX" class="logo-img"></div>
 </div></div>
 <div class="container"><div class="stats">
 <div class="stat"><b>2013</b><span>عام التأسيس</span></div><div class="stat"><b>480</b><span>م³/ساعة • طاقة إنتاجية</span></div><div class="stat"><b>66 م</b><span>أقصى مدى للمضخات</span></div><div class="stat"><b>12 م³</b><span>سعة شاحنات الخلط</span></div>
@@ -73,13 +86,7 @@ footer{background:#111a26;color:#9da8b5;text-align:center;padding:20px;font-size
 </div></div></section>
 <section class="equipment" id="equipment"><div class="container">
 <div class="section-head"><div class="kicker">الإمكانات والمعدات</div><h2>أسطول ومعدات المصنع</h2><p>نظرة على المعدات المتاحة لدعم عمليات إنتاج ونقل وضخ الخرسانة الجاهزة.</p></div>
-<div class="toolbar"><strong id="count">إجمالي المعدات</strong><input id="search" placeholder="ابحث باسم المعدة أو الماركة..." aria-label="بحث عن معدة"></div>
-<div class="table-wrap"><table><thead><tr><th>الكمية</th><th>المعدة</th><th>الماركة</th><th>السعة / المواصفة</th><th>التفاصيل</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<details class="admin"><summary>إدارة قائمة المعدات (إضافة / تعديل / حذف / استيراد وتصدير)</summary>
-<div class="form-grid">
-<div><label for="qty">الكمية</label><input id="qty" type="number" min="0" value="1"></div><div><label for="name">اسم المعدة</label><input id="name" placeholder="مثال: مضخة خرسانة"></div><div><label for="brand">الماركة</label><input id="brand" placeholder="اختياري"></div><div><label for="spec">السعة / المواصفة</label><input id="spec" placeholder="مثال: 42 m"></div><div style="grid-column:span 2"><label for="notes">التفاصيل</label><input id="notes" placeholder="ملاحظات إضافية"></div>
-</div><div class="form-actions"><button class="btn" id="save">إضافة المعدة</button><button class="small-btn" id="cancel" type="button">إلغاء التعديل</button><button class="small-btn" id="export" type="button">تصدير CSV</button><label class="small-btn" style="display:inline-flex;align-items:center;gap:8px">استيراد CSV<input id="csv" type="file" accept=".csv,text/csv" hidden></label></div><p id="status" style="font-size:12px;color:var(--muted)"></p>
-</details>
+<div class="equipment-grid" id="equipmentGrid"></div>
 </div></section>
 
 <section class="profile-section" id="company-profile"><div class="container">
@@ -110,35 +117,27 @@ footer{background:#111a26;color:#9da8b5;text-align:center;padding:20px;font-size
 </main>
 <footer>© NAMIX Concrete Factory — مصنع نعيم للبناء للخرسانة الجاهزة</footer>
 <script>
-const KEY='namix_equipment_v2';
-const initial=[
-{qty:2,name:'محطة خلط مركزية',brand:'O.CUOGHI',spec:'',notes:'محطة خلط مركزية كووجي'},
-{qty:1,name:'محطة خلط مركزية',brand:'LIEBHERR',spec:'',notes:'محطة خلط مركزية ليبهير'},
-{qty:1,name:'محطة خلط مركزية',brand:'KIFAH',spec:'',notes:'محطة خلط مركزية الكفاح'},
-{qty:2,name:'مضخة خرسانة',brand:'SCHWING',spec:'36 m',notes:'مضخة خرسانة بطول 36 متر'},
-{qty:2,name:'مضخة خرسانة',brand:'SCHWING',spec:'42 m',notes:'مضخة خرسانة بطول 42 متر'},
-{qty:1,name:'مضخة خرسانة',brand:'SCHWING',spec:'47 m',notes:'مضخة خرسانة بطول 47 متر'},
-{qty:1,name:'مضخة خرسانة',brand:'SCHWING',spec:'56 m',notes:'مضخة خرسانة بطول 56 متر'},
-{qty:1,name:'مضخة خرسانة',brand:'JUNJIN',spec:'37 m',notes:'مضخة خرسانة بطول 37 متر'},
-{qty:1,name:'مضخة خرسانة',brand:'ZOOMLION',spec:'66 m',notes:'مضخة خرسانة بطول 66 متر'},
-{qty:45,name:'شاحنة خلط ونقل الخرسانة',brand:'',spec:'12 m³',notes:'شاحنات خلط ونقل الخرسانة'},
-{qty:4,name:'شيول',brand:'Caterpillar',spec:'',notes:'شيولات كاتربيلر'},
-{qty:3,name:'محطة إنتاج الثلج الرقائقي',brand:'',spec:'',notes:'لتبريد الخرسانة'}
+const equipment=[
+{qty:2,name:'محطة خلط مركزية',brand:'O.CUOGHI',spec:'محطة خلط مركزية',notes:'محطة خلط مركزية كووجي',image:'assets/equipment-01.jpg'},
+{qty:1,name:'محطة خلط مركزية',brand:'LIEBHERR',spec:'محطة خلط مركزية',notes:'محطة خلط مركزية ليبهير',image:'assets/equipment-02.jpg'},
+{qty:1,name:'محطة خلط مركزية',brand:'KIFAH',spec:'محطة خلط مركزية',notes:'محطة خلط مركزية الكفاح',image:'assets/equipment-03.jpg'},
+{qty:2,name:'مضخة خرسانة',brand:'SCHWING',spec:'36 متر',notes:'مضخة خرسانة بطول 36 متر',image:'assets/equipment-04.jpg'},
+{qty:2,name:'مضخة خرسانة',brand:'SCHWING',spec:'42 متر',notes:'مضخة خرسانة بطول 42 متر',image:'assets/equipment-05.jpg'},
+{qty:1,name:'مضخة خرسانة',brand:'SCHWING',spec:'47 متر',notes:'مضخة خرسانة بطول 47 متر',image:'assets/equipment-06.jpg'},
+{qty:1,name:'مضخة خرسانة',brand:'SCHWING',spec:'56 متر',notes:'مضخة خرسانة بطول 56 متر',image:'assets/equipment-07.jpg'},
+{qty:1,name:'مضخة خرسانة',brand:'JUNJIN',spec:'37 متر',notes:'مضخة خرسانة بطول 37 متر',image:'assets/equipment-08.jpg'},
+{qty:1,name:'مضخة خرسانة',brand:'ZOOMLION',spec:'66 متر',notes:'مضخة خرسانة بطول 66 متر',image:'assets/equipment-09.jpg'},
+{qty:45,name:'شاحنة خلط ونقل الخرسانة',brand:'',spec:'12 م³',notes:'شاحنات خلط ونقل الخرسانة',image:'assets/equipment-10.jpg'},
+{qty:4,name:'شيول',brand:'Caterpillar',spec:'',notes:'شيولات كاتربيلر',image:'assets/equipment-11.jpg'},
+{qty:3,name:'محطة إنتاج الثلج الرقائقي',brand:'',spec:'',notes:'لتبريد الخرسانة',image:'assets/equipment-12.jpg'}
 ];
-let data;try{data=JSON.parse(localStorage.getItem(KEY)||'null')||initial}catch(e){data=initial}
-let editing=-1;
-const $=id=>document.getElementById(id);
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
-function render(){const q=$('search').value.trim().toLowerCase();const rows=data.map((r,i)=>({...r,i})).filter(r=>[r.name,r.brand,r.spec,r.notes].join(' ').toLowerCase().includes(q));$('count').textContent=`${data.length} نوع / سجل من المعدات`; $('tbody').innerHTML=rows.length?rows.map(r=>`<tr><td class="qty">${safe(r.qty)}</td><td><b>${safe(r.name)}</b></td><td>${safe(r.brand)||'—'}</td><td>${safe(r.spec)||'—'}</td><td>${safe(r.notes)||'—'}<div style="margin-top:7px;display:flex;gap:6px"><button class="small-btn" data-edit="${r.i}">تعديل</button><button class="small-btn delete" data-delete="${r.i}">حذف</button></div></td></tr>`).join(''):`<tr><td colspan="5" style="text-align:center;color:#777">لا توجد نتائج مطابقة.</td></tr>`}
-function reset(){editing=-1;$('qty').value=1;$('name').value=$('brand').value=$('spec').value=$('notes').value='';$('save').textContent='إضافة المعدة'}
-$('save').onclick=()=>{const r={qty:Math.max(0,Number($('qty').value)||0),name:$('name').value.trim(),brand:$('brand').value.trim(),spec:$('spec').value.trim(),notes:$('notes').value.trim()};if(!r.name){$('status').textContent='يرجى كتابة اسم المعدة.';return}if(editing<0)data.push(r);else data[editing]=r;persist();render();reset();$('status').textContent='تم حفظ البيانات.'};
-$('cancel').onclick=reset;$('search').addEventListener('input',render);
-$('tbody').addEventListener('click',e=>{const ed=e.target.dataset.edit,del=e.target.dataset.delete;if(ed!==undefined){editing=Number(ed);const r=data[editing];$('qty').value=r.qty;$('name').value=r.name;$('brand').value=r.brand;$('spec').value=r.spec;$('notes').value=r.notes;$('save').textContent='حفظ التعديلات';document.querySelector('.admin').open=true;document.querySelector('.admin').scrollIntoView({behavior:'smooth',block:'center'})}if(del!==undefined&&confirm('هل تريد حذف هذا السجل؟')){data.splice(Number(del),1);persist();render();reset()}});
-function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
-$('export').onclick=()=>{const csv=['qty,name,brand,spec,notes',...data.map(r=>[r.qty,r.name,r.brand,r.spec,r.notes].map(csvCell).join(','))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='namix-equipment.csv';a.click();URL.revokeObjectURL(a.href)};
-$('csv').onchange=async e=>{const f=e.target.files[0];if(!f)return;const text=await f.text();const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);let added=0;for(let line of lines.slice(/^qty\s*,/i.test(lines[0])?1:0)){const cols=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)?.map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'))||[];if(!cols[1])continue;data.push({qty:Number(cols[0])||0,name:cols[1],brand:cols[2]||'',spec:cols[3]||'',notes:cols[4]||''});added++}persist();render();$('status').textContent=`تم استيراد ${added} سجل.`;e.target.value=''};
+function renderEquipment(){
+ const grid=$('equipmentGrid');
+ grid.innerHTML=equipment.map((r,i)=>`<article class="equipment-card"><img src="${r.image}" alt="${safe(r.name)} ${safe(r.brand)}" loading="lazy"><div class="body"><h3>${safe(r.name)}</h3><div class="equipment-meta"><span>الكمية: ${safe(r.qty)}</span>${r.brand?`<span>${safe(r.brand)}</span>`:''}${r.spec?`<span>${safe(r.spec)}</span>`:''}</div><p>${safe(r.notes)}</p></div></article>`).join('');
+}
+const $=id=>document.getElementById(id);
 $('menu').onclick=()=>$('nav').classList.toggle('open');document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
-render();
+renderEquipment();
 </script>
 </body></html>
