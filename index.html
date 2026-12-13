@@ -40,12 +40,17 @@ input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px s
 footer{background:#111a26;color:#9da8b5;text-align:center;padding:20px;font-size:11px}
 @media(max-width:800px){nav{display:none;position:absolute;top:81px;right:0;left:0;background:#fff;padding:18px 25px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:12px}nav.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero-inner{grid-template-columns:1fr;gap:15px;padding:55px 0}.hero-logo{min-height:140px;grid-row:1}.hero-logo img{width:150px}.hero-copy{text-align:center}.hero-copy .eyebrow{justify-content:center}.hero-copy p{margin-right:auto;margin-left:auto}.hero-actions{justify-content:center}.stats{grid-template-columns:1fr 1fr;gap:15px}.stat:nth-child(2){border:0}.about-grid{grid-template-columns:1fr}.cert-grid{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.container{width:min(100% - 28px,1160px)}.brand strong{font-size:14px}.brand img{width:48px;height:48px}.stats{padding:17px 8px}.stat b{font-size:24px}section{padding:60px 0}.section-head h2{font-size:25px}.panel{padding:21px}.feature-list,.values,.cert-grid,.contact-grid,.form-grid{grid-template-columns:1fr}.hero-inner{min-height:unset}.hero h1{font-size:32px}}
+
+.profile-section{background:#f5f3ef}.profile-banner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 25px;margin-bottom:18px;box-shadow:var(--shadow)}
+.profile-banner p{margin:4px 0 0;color:var(--muted);font-size:13px}.profile-actions{display:flex;gap:10px;flex-wrap:wrap}.profile-viewer{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}.profile-viewer iframe{display:block;width:100%;height:780px;border:0;background:#f2f2f2}.social-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.social-link{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #ffffff35;border-radius:8px;color:#fff;font-size:13px;font-weight:800;transition:.2s}.social-link:hover{background:#ffffff16;border-color:var(--gold2);color:var(--gold2);transform:translateY(-2px)}.social-link span{font-size:11px;opacity:.75;font-weight:500}.logo-img{object-fit:contain}
+@media(max-width:700px){.profile-viewer iframe{height:620px}.profile-banner{align-items:flex-start}.profile-actions{width:100%}.profile-actions .btn{flex:1}}
+
 </style>
 </head>
 <body>
 <header><div class="container head">
-<a class="brand" href="#home"><img src="assets/namix-logo.png" alt="شعار NAMIX"><span><strong>NAMIX</strong><small>CONCRETE FACTORY</small></span></a>
-<nav id="nav"><a href="#about">عن المصنع</a><a href="#equipment">المعدات والأسطول</a><a href="#quality">الجودة والاعتمادات</a><a href="#contact">تواصل معنا</a></nav>
+<a class="brand" href="#home"><img src="assets/namix-logo.png" alt="شعار NAMIX" class="logo-img"><span><strong>NAMIX</strong><small>CONCRETE FACTORY</small></span></a>
+<nav id="nav"><a href="#about">عن المصنع</a><a href="#equipment">المعدات والأسطول</a><a href="#company-profile">الملف التعريفي</a><a href="#quality">الجودة والاعتمادات</a><a href="#contact">تواصل معنا</a></nav>
 <a class="nav-cta" href="#contact">تواصل معنا</a><button class="menu" id="menu" aria-label="فتح القائمة">☰</button>
 </div></header>
 <main id="home">
@@ -53,8 +58,8 @@ footer{background:#111a26;color:#9da8b5;text-align:center;padding:20px;font-size
 <div class="hero-copy"><div class="eyebrow">المدينة المنورة • المملكة العربية السعودية</div>
 <h1>نبني الثقة،<br><span>ونصنع أساس المستقبل.</span></h1>
 <p>مصنع نعيم للبناء للخرسانة الجاهزة (NAMIX)، شريككم في توريد الخرسانة للمشاريع السكنية والتجارية ومشاريع البنية التحتية، بخبرة تشغيلية ومعدات متخصصة واهتمام مستمر بالجودة.</p>
-<div class="hero-actions"><a class="btn" href="#equipment">استكشف أسطولنا</a><a class="btn light" href="#contact">اطلب التواصل</a></div></div>
-<div class="hero-logo"><img src="assets/namix-logo.png" alt="شعار مصنع NAMIX"></div>
+<div class="hero-actions"><a class="btn" href="#equipment">استكشف أسطولنا</a><a class="btn light" href="#company-profile">الملف التعريفي</a></div></div>
+<div class="hero-logo"><img src="assets/namix-logo.png" alt="شعار مصنع NAMIX" class="logo-img"></div>
 </div></div>
 <div class="container"><div class="stats">
 <div class="stat"><b>2013</b><span>عام التأسيس</span></div><div class="stat"><b>480</b><span>م³/ساعة • طاقة إنتاجية</span></div><div class="stat"><b>66 م</b><span>أقصى مدى للمضخات</span></div><div class="stat"><b>12 م³</b><span>سعة شاحنات الخلط</span></div>
@@ -76,6 +81,13 @@ footer{background:#111a26;color:#9da8b5;text-align:center;padding:20px;font-size
 </div><div class="form-actions"><button class="btn" id="save">إضافة المعدة</button><button class="small-btn" id="cancel" type="button">إلغاء التعديل</button><button class="small-btn" id="export" type="button">تصدير CSV</button><label class="small-btn" style="display:inline-flex;align-items:center;gap:8px">استيراد CSV<input id="csv" type="file" accept=".csv,text/csv" hidden></label></div><p id="status" style="font-size:12px;color:var(--muted)"></p>
 </details>
 </div></section>
+
+<section class="profile-section" id="company-profile"><div class="container">
+<div class="section-head"><div class="kicker">COMPANY PROFILE</div><h2>الملف التعريفي للمصنع</h2><p>تعرّفوا على المصنع، إمكاناته التشغيلية، مستنداته، شهاداته، ومختبر المواد وضبط الجودة من خلال الملف التعريفي الرسمي.</p></div>
+<div class="profile-banner"><div><strong>الملف التعريفي لمصنع NAMIX</strong><p>نسخة PDF أصلية • 36 صفحة • عربي / English</p></div><div class="profile-actions"><a class="btn" href="assets/NAMIX-company-profile.pdf" target="_blank" rel="noopener">عرض الملف في نافذة جديدة ↗</a><a class="btn light" href="assets/NAMIX-company-profile.pdf" download>تحميل الملف PDF ↓</a></div></div>
+<div class="profile-viewer"><iframe src="assets/NAMIX-company-profile.pdf#view=FitH" title="الملف التعريفي لمصنع NAMIX بصيغة PDF" loading="lazy"><p>قد لا يدعم المتصفح عرض PDF مباشرة. <a href="assets/NAMIX-company-profile.pdf" target="_blank" rel="noopener">افتح الملف التعريفي هنا</a>.</p></iframe></div>
+</div></section>
+
 <section id="quality"><div class="container">
 <div class="section-head"><div class="kicker">الجودة والالتزام</div><h2>الجودة جزء من كل عملية</h2><p>تتم متابعة جودة المواد والخلطات من مرحلة الاختيار وحتى الاختبارات والتسليم في مواقع الصب.</p></div>
 <div class="cert-grid">
@@ -93,7 +105,7 @@ footer{background:#111a26;color:#9da8b5;text-align:center;padding:20px;font-size
 <div class="contact-card"><small>الجوال</small><b><a href="tel:0595314444" dir="ltr">059 531 4444</a> · <a href="tel:0563358990" dir="ltr">056 335 8990</a></b></div>
 <div class="contact-card"><small>البريد الإلكتروني</small><b><a href="mailto:namixfactory@gmail.com">namixfactory@gmail.com</a></b></div>
 <div class="contact-card"><small>الفاكس</small><b dir="ltr">014 822 1700</b></div>
-<div class="contact-card"><small>حسابات التواصل</small><b>TikTok: namix.sa<br>Snapchat: namixsa</b></div>
+<div class="contact-card"><small>تابعونا على منصات التواصل</small><div class="social-links"><a class="social-link" href="https://www.tiktok.com/@namix.sa" target="_blank" rel="noopener noreferrer" aria-label="حساب NAMIX على تيك توك">TikTok <span>@namix.sa ↗</span></a><a class="social-link" href="https://www.snapchat.com/add/namixsa" target="_blank" rel="noopener noreferrer" aria-label="حساب NAMIX على سناب شات">Snapchat <span>namixsa ↗</span></a></div></div>
 </div></div></section>
 </main>
 <footer>© NAMIX Concrete Factory — مصنع نعيم للبناء للخرسانة الجاهزة</footer>
