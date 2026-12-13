@@ -1,717 +1,132 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>NAMIX | Company Profile & Equipment</title>
-
-  <style>
-    :root{
-      --bg:#0b1220; --card:rgba(18,26,43,.78); --text:#eaf0ff; --muted:#a7b3d6;
-      --accent:#4f8cff; --accent2:#2dd4bf; --danger:#ff5c7a; --border:rgba(255,255,255,.12);
-      --shadow: 0 10px 30px rgba(0,0,0,.25);
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Arial, "Noto Sans Arabic", sans-serif;
-      background: linear-gradient(180deg,#0b1220 0%, #070b14 100%);
-      color:var(--text);
-      overflow-x:hidden;
-    }
-    a{color:inherit}
-    .top{
-      padding:18px 16px; border-bottom:1px solid var(--border);
-      background: rgba(11,18,32,.55);
-      position: sticky; top:0; z-index:50; backdrop-filter: blur(10px);
-    }
-    .top .row{display:flex; gap:14px; align-items:center; justify-content:space-between; max-width:1150px; margin:0 auto;}
-    .brand{
-      display:flex; gap:12px; align-items:center;
-    }
-    .logo{
-      width:44px; height:44px; border-radius:14px;
-      background: linear-gradient(135deg, rgba(79,140,255,.9), rgba(45,212,191,.85));
-      display:flex; align-items:center; justify-content:center;
-      box-shadow: var(--shadow);
-      font-weight:900; letter-spacing:.2px;
-    }
-    .brand h1{font-size:16px; margin:0; line-height:1.2}
-    .brand p{margin:2px 0 0; color:var(--muted); font-size:12px}
-    .nav{
-      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
-    }
-    .nav a{
-      text-decoration:none; padding:8px 10px; border:1px solid transparent; border-radius:999px;
-      color:var(--muted);
-    }
-    .nav a:hover{border-color:var(--border); background:rgba(255,255,255,.04); color:var(--text);}
-    .wrap{max-width:1150px; margin:22px auto; padding:0 14px 48px;}
-    .hero{
-      padding:18px; background:
-        radial-gradient(900px 300px at 20% 0%, rgba(79,140,255,.22), transparent 50%),
-        radial-gradient(700px 260px at 85% 10%, rgba(45,212,191,.18), transparent 55%);
-      border:1px solid var(--border); border-radius:18px; box-shadow: var(--shadow);
-      overflow:hidden;
-    }
-    .hero .grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:16px; align-items:start;}
-    @media(max-width:900px){ .hero .grid{grid-template-columns:1fr;} }
-    .badge{
-      display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border:1px solid var(--border);
-      border-radius:999px; color:var(--muted); background:rgba(255,255,255,.04);
-      font-size:12px; margin-bottom:10px;
-    }
-    .badge i{
-      width:10px; height:10px; border-radius:50%; background: var(--accent2); display:inline-block;
-    }
-    .hero h2{margin:0 0 10px; font-size:22px}
-    .hero p{margin:8px 0; color:var(--muted); line-height:1.9; font-size:14px}
-    .kpis{
-      display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px;
-    }
-    .kpi{
-      background:rgba(0,0,0,.18);
-      border:1px solid var(--border); border-radius:14px; padding:12px;
-    }
-    .kpi .num{font-size:20px; font-weight:900}
-    .kpi .lab{color:var(--muted); margin-top:4px; font-size:12px; line-height:1.5}
-
-    .section{margin-top:16px;}
-    .section h3{
-      margin:0 0 10px; font-size:16px; color:var(--text);
-    }
-    .cards{display:grid; grid-template-columns: 1fr; gap:14px;}
-    .card{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:18px;
-      padding:14px;
-      box-shadow: var(--shadow);
-    }
-
-    .split{display:grid; grid-template-columns: 1.1fr .9fr; gap:14px; align-items:start;}
-    @media(max-width:900px){ .split{grid-template-columns:1fr;} }
-
-    .taglist{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
-    .tag{
-      border:1px solid var(--border);
-      border-radius:999px;
-      padding:7px 10px;
-      color:var(--muted);
-      font-size:12px;
-      background: rgba(255,255,255,.03);
-    }
-
-    /* Equipment */
-    label{display:block; font-size:12px; color:var(--muted); margin:10px 0 6px}
-    input, select, textarea{
-      width:100%;
-      padding:10px 12px;
-      border-radius:12px;
-      border:1px solid var(--border);
-      background: rgba(0,0,0,.22);
-      color:var(--text);
-      outline:none;
-    }
-    textarea{min-height:92px; resize:vertical;}
-    button{
-      border:none; border-radius:12px; cursor:pointer; padding:10px 12px;
-      font-weight:800;
-      background: var(--accent);
-      color:white;
-    }
-    button.secondary{
-      background: rgba(79,140,255,.14);
-      border:1px solid var(--border);
-      color:var(--text);
-      font-weight:700;
-    }
-    button.danger{
-      background: rgba(255,92,122,.18);
-      border:1px solid rgba(255,92,122,.35);
-      color:var(--text);
-    }
-    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-    .row > *{flex:1}
-    .toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px}
-    .toolbar .pill{
-      padding:8px 12px; border:1px solid var(--border); border-radius:999px; color:var(--muted); background:rgba(255,255,255,.03);
-      font-size:12px; font-weight:800;
-    }
-    .toolbar input{flex:1; min-width:220px}
-    table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px;}
-    th,td{padding:10px; border-bottom:1px solid var(--border); font-size:13px; text-align:right;}
-    th{color:var(--muted); font-weight:900; background: rgba(0,0,0,.20)}
-    tr:hover td{background:rgba(79,140,255,.07)}
-    .tableWrap{max-height:520px; overflow:auto; border-radius:14px; border:1px solid rgba(255,255,255,.06);}
-    .muted{color:var(--muted); font-size:12px; line-height:1.7}
-    .notice{
-      border:1px dashed var(--border);
-      border-radius:14px;
-      padding:10px 12px;
-      color:var(--muted);
-      background: rgba(0,0,0,.15);
-      font-size:12px;
-      margin-top:10px;
-    }
-    .twoCols{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px;}
-    @media(max-width:900px){ .twoCols{grid-template-columns:1fr;} }
-
-    .contactGrid{display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px;}
-    @media(max-width:900px){ .contactGrid{grid-template-columns:1fr;} }
-    .kv{background:rgba(0,0,0,.18); border:1px solid var(--border); border-radius:14px; padding:12px;}
-    .kv .k{color:var(--muted); font-size:12px}
-    .kv .v{margin-top:6px; font-weight:900}
-    .footer{
-      margin-top:18px; padding:14px; color:var(--muted);
-      border-top:1px solid var(--border);
-      text-align:center; font-size:12px;
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151d29">
+<title>NAMIX | مصنع نعيم للبناء للخرسانة الجاهزة</title>
+<style>
+:root{--ink:#172231;--ink2:#202d3d;--gold:#a77b43;--gold2:#d1b17d;--paper:#f5f3ef;--white:#fff;--muted:#6c7784;--line:#e8e4dd;--green:#527766;--shadow:0 18px 50px #17223112}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+header{height:82px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.head{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:58px;height:58px;object-fit:contain}.brand strong{display:block;font-size:17px;letter-spacing:1.3px;line-height:1.3}.brand small{color:var(--muted);font-size:11px;letter-spacing:.4px}
+nav{display:flex;gap:25px;align-items:center;font-size:13px;font-weight:700;color:#596474}nav a:hover{color:var(--gold)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border-radius:7px;background:var(--gold);color:#fff;font-weight:700;border:1px solid var(--gold);cursor:pointer;transition:.2s}
+.nav-cta:hover,.btn:hover{background:#896334;transform:translateY(-1px)}.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}.btn.dark{background:var(--ink);border-color:var(--ink)}
+.menu{display:none;background:none;border:0;font-size:25px;color:var(--ink)}
+.hero{background:linear-gradient(112deg,#172231 0%,#243244 68%,#303c48 100%);color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff17;border-radius:50%;left:-140px;top:-250px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}
+.hero-inner{min-height:500px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:55px;padding-top:70px;padding-bottom:70px;position:relative;z-index:1}
+.eyebrow{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:1.2px;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold2)}
+h1{font-size:clamp(32px,4.5vw,55px);line-height:1.35;margin:17px 0 15px;max-width:700px}h1 span{color:var(--gold2)}.hero p{max-width:650px;color:#d0d7df;font-size:15px;line-height:2.1;margin:0 0 25px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero .btn.light{background:#ffffff12;color:#fff;border-color:#ffffff45}
+.hero-logo{display:flex;align-items:center;justify-content:center;min-height:290px}.hero-logo img{width:min(290px,80%);filter:drop-shadow(0 20px 28px #0005)}
+.stats{background:#fff;box-shadow:var(--shadow);position:relative;margin-top:-35px;z-index:3;border-radius:12px;padding:24px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{text-align:center;border-left:1px solid var(--line);padding:5px 12px}.stat:last-child{border:0}.stat b{display:block;font-size:28px;color:var(--gold);line-height:1.3}.stat span{font-size:12px;color:var(--muted)}
+section{padding:82px 0}.section-head{margin-bottom:30px}.kicker{font-size:11px;font-weight:900;color:var(--gold);letter-spacing:1px}.section-head h2{font-size:30px;margin:5px 0 8px}.section-head p{color:var(--muted);margin:0;max-width:650px;font-size:14px}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:stretch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 12px;font-size:19px}.panel p{color:var(--muted);font-size:14px;line-height:2.1;margin:0}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.feature{background:#f8f6f2;border:1px solid #eee9e0;padding:14px;border-radius:8px;font-size:13px;font-weight:700}.feature i{color:var(--gold);font-style:normal;margin-left:7px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:12px}.value{background:var(--ink);color:white;border-radius:10px;padding:20px}.value b{display:block;color:var(--gold2);font-size:16px;margin-bottom:4px}.value span{font-size:12px;color:#d1d7de}
+.equipment{background:#fff}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}.toolbar input{max-width:340px}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #dedbd5;border-radius:7px;padding:11px 13px;outline:none;width:100%}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #a77b4318}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px 15px;text-align:right;border-bottom:1px solid var(--line);font-size:13px}th{background:#f5f3ef;color:#596474;font-size:12px}tbody tr:hover{background:#faf8f4}tbody tr:last-child td{border:0}.qty{color:var(--gold);font-weight:900}
+.admin{margin-top:24px;background:#f8f6f2;border:1px solid var(--line);border-radius:10px;padding:22px}.admin summary{font-weight:800;cursor:pointer}.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.form-grid label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}.form-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.form-actions button{font:inherit}.small-btn{padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:white;cursor:pointer}.delete{color:#a33;border-color:#e8caca}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cert{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}.cert .symbol{width:42px;height:42px;border-radius:9px;background:#f4eee4;color:var(--gold);display:grid;place-items:center;font-size:20px;margin-bottom:14px}.cert h3{font-size:16px;margin:0 0 5px}.cert p{font-size:12px;color:var(--muted);margin:0}
+.contact{background:var(--ink);color:#fff}.contact .section-head p{color:#b8c1cb}.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.contact-card{border:1px solid #ffffff20;border-radius:10px;padding:20px}.contact-card small{color:var(--gold2);display:block;font-size:12px}.contact-card b{display:block;margin-top:7px;font-size:14px;overflow-wrap:anywhere}.contact-card a:hover{color:var(--gold2)}
+footer{background:#111a26;color:#9da8b5;text-align:center;padding:20px;font-size:11px}
+@media(max-width:800px){nav{display:none;position:absolute;top:81px;right:0;left:0;background:#fff;padding:18px 25px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:12px}nav.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero-inner{grid-template-columns:1fr;gap:15px;padding:55px 0}.hero-logo{min-height:140px;grid-row:1}.hero-logo img{width:150px}.hero-copy{text-align:center}.hero-copy .eyebrow{justify-content:center}.hero-copy p{margin-right:auto;margin-left:auto}.hero-actions{justify-content:center}.stats{grid-template-columns:1fr 1fr;gap:15px}.stat:nth-child(2){border:0}.about-grid{grid-template-columns:1fr}.cert-grid{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.container{width:min(100% - 28px,1160px)}.brand strong{font-size:14px}.brand img{width:48px;height:48px}.stats{padding:17px 8px}.stat b{font-size:24px}section{padding:60px 0}.section-head h2{font-size:25px}.panel{padding:21px}.feature-list,.values,.cert-grid,.contact-grid,.form-grid{grid-template-columns:1fr}.hero-inner{min-height:unset}.hero h1{font-size:32px}}
+</style>
 </head>
-
 <body>
-  <div class="top">
-    <div class="row">
-      <div class="brand">
-        <div class="logo">N</div>
-        <div>
-          <h1>NAMIX CONCRETE FACTORY</h1>
-          <p>Namixfactory • جاهزة للصفحة التعريفية + معدات قابلة للتعديل</p>
-        </div>
-      </div>
-      <div class="nav">
-        <a href="#profile">الملف التعريفي</a>
-        <a href="#equipment">قائمة المعدات</a>
-        <a href="#contact">التواصل</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="hero">
-      <div class="badge"><i></i> شركة تصنيع الخرسانة الجاهزة • المدينة المنورة</div>
-      <div class="grid">
-        <div>
-          <h2>مصنع نعيم للبناء للخرسانة الجاهزة (NAMIX)</h2>
-          <p>
-            تأسس مصنع نعيم للبناء كفرع من شركة النعيم للمقاولات المحدودة منذ عام 2013،
-            ويقوم بتوريد الخرسانة الجاهزة لمشاريع الشركة داخل وخارج المدينة المنورة
-            وتشمل الكباري والقصور والجسور والمباني السكنية والفنادق.
-          </p>
-          <p>
-            يعتمد المصنع على أحدث المعدات والطاقة الإنتاجية الكبيرة، مع وجود قسم
-            ضبط جودة ومعمل مواد يضمنان الالتزام بالمواصفات والمعايير من مرحلة اختيار
-            المواد وحتى الاختبارات والتسليم في مواقع الصب.
-          </p>
-
-          <div class="taglist">
-            <span class="tag">مدى وصول مضخات حتى 66 متر</span>
-            <span class="tag">قدرة توريد لمسافات طويلة</span>
-            <span class="tag">معمل جودة ومعايرة دورية</span>
-            <span class="tag">إشراف جودة في كل عملية صب</span>
-            <span class="tag">فرق عمل مؤهلة</span>
-          </div>
-        </div>
-
-        <div class="kpis">
-          <div class="kpi">
-            <div class="num">66</div>
-            <div class="lab">متر • أقصى مدى مضخة خرسانة</div>
-          </div>
-          <div class="kpi">
-            <div class="num">12</div>
-            <div class="lab">م3 • سعة شاحنات الخلط والنقل</div>
-          </div>
-          <div class="kpi">
-            <div class="num">480</div>
-            <div class="lab">م3/ساعة • طاقة إنتاج الخلطات</div>
-          </div>
-          <div class="kpi">
-            <div class="num">2013</div>
-            <div class="lab">تاريخ التأسيس</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PROFILE -->
-    <div id="profile" class="section">
-      <div class="split">
-        <div class="card">
-          <h3>الملف التعريفي</h3>
-          <div class="muted">
-            مصنع نعيم للبناء للخرسانة الجاهزة (NAMIX) متخصص في تصنيع الخرسانة الجاهزة
-            وفق تقنيات عالية الجودة، ويقع ضمن المنطقة الصناعية بالمدينة المنورة.
-            يركز المصنع على جودة المنتج وإرضاء العميل من خلال الالتزام بالمواصفات
-            والمقاييس العالمية، وتقديم خدمة تسليم دقيقة وسريعة.
-          </div>
-          <div class="notice">
-            إذا تبي، أقدر أضيف لك صفحات داخلية/أقسام مثل: الشهادات، المخطط التنظيمي، وخطة ضبط الجودة
-            (حسب ملفاتك/صورك).
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>تراخيص وشهادات</h3>
-         <div class="section" id="certs">
-  <div class="card">
-   <div class="section" id="certs"> ... </div>
-
-
-    <div class="cards" style="margin-top:12px;">
-      <!-- استبدل src بروابط صورك -->
-      <div class="card" style="padding:10px;">
-        <div class="muted" style="margin-bottom:8px;font-weight:900;">شهادة ISO 9001</div>
-        <img src="assets/iso_9001.png" alt="ISO 9001" style="width:100%; border-radius:12px; border:1px solid var(--border);">
-      </div>
-
-      <div class="card" style="padding:10px;">
-        <div class="muted" style="margin-bottom:8px;font-weight:900;">شهادة ISO 14001</div>
-        <img src="assets/iso_14001.png" alt="ISO 14001" style="width:100%; border-radius:12px; border:1px solid var(--border);">
-      </div>
-
-      <div class="card" style="padding:10px;">
-        <div class="muted" style="margin-bottom:8px;font-weight:900;">شهادة ISO 45001</div>
-        <img src="assets/iso_45001.png" alt="ISO 45001" style="width:100%; border-radius:12px; border:1px solid var(--border);">
-      </div>
-
-      <div class="card" style="padding:10px;">
-        <div class="muted" style="margin-bottom:8px;font-weight:900;">ترخيص علامة الجودة (SASO)</div>
-        <img src="assets/saso_quality_mark.png" alt="SASO Quality Mark" style="width:100%; border-radius:12px; border:1px solid var(--border);">
-      </div>
-    </div>
-
- <!-- CERTS PLACEHOLDER (to add later) -->
-<div class="section" id="certs">
-  <div class="card">
-    <h3>الشهادات والأوراق (تضاف لاحقاً)</h3>
-    <div class="muted">
-      هذا القسم جاهز لإضافة صور الشهادات أو ملفات PDF لاحقاً.
-      حالياً فارغ فقط.
-    </div>
-
-    <div class="notice" style="margin-top:12px;">
-      نصيحة: لما تكون عندك الصور، خلّها داخل مجلد مثل <b>assets/</b>، واحط روابطها هنا.
-    </div>
-  </div>
+<header><div class="container head">
+<a class="brand" href="#home"><img src="assets/namix-logo.png" alt="شعار NAMIX"><span><strong>NAMIX</strong><small>CONCRETE FACTORY</small></span></a>
+<nav id="nav"><a href="#about">عن المصنع</a><a href="#equipment">المعدات والأسطول</a><a href="#quality">الجودة والاعتمادات</a><a href="#contact">تواصل معنا</a></nav>
+<a class="nav-cta" href="#contact">تواصل معنا</a><button class="menu" id="menu" aria-label="فتح القائمة">☰</button>
+</div></header>
+<main id="home">
+<div class="hero"><div class="container hero-inner">
+<div class="hero-copy"><div class="eyebrow">المدينة المنورة • المملكة العربية السعودية</div>
+<h1>نبني الثقة،<br><span>ونصنع أساس المستقبل.</span></h1>
+<p>مصنع نعيم للبناء للخرسانة الجاهزة (NAMIX)، شريككم في توريد الخرسانة للمشاريع السكنية والتجارية ومشاريع البنية التحتية، بخبرة تشغيلية ومعدات متخصصة واهتمام مستمر بالجودة.</p>
+<div class="hero-actions"><a class="btn" href="#equipment">استكشف أسطولنا</a><a class="btn light" href="#contact">اطلب التواصل</a></div></div>
+<div class="hero-logo"><img src="assets/namix-logo.png" alt="شعار مصنع NAMIX"></div>
+</div></div>
+<div class="container"><div class="stats">
+<div class="stat"><b>2013</b><span>عام التأسيس</span></div><div class="stat"><b>480</b><span>م³/ساعة • طاقة إنتاجية</span></div><div class="stat"><b>66 م</b><span>أقصى مدى للمضخات</span></div><div class="stat"><b>12 م³</b><span>سعة شاحنات الخلط</span></div>
+</div></div>
+<section id="about"><div class="container">
+<div class="section-head"><div class="kicker">من نحن</div><h2>قدرات تشغيلية تدعم مشاريعكم</h2><p>نضع الجودة والاعتمادية في مقدمة أولوياتنا، ونعمل على تلبية احتياجات المشاريع بكفاءة واهتمام بالتفاصيل.</p></div>
+<div class="about-grid">
+<div class="panel"><h3>مصنع نعيم للبناء للخرسانة الجاهزة</h3><p>تأسس المصنع كفرع من شركة النعيم للمقاولات المحدودة منذ عام 2013، ويقوم بتوريد الخرسانة الجاهزة لمشاريع الشركة داخل وخارج المدينة المنورة، وتشمل الكباري والقصور والجسور والمباني السكنية والفنادق. ويقع المصنع ضمن المنطقة الصناعية بالمدينة المنورة، مع التركيز على جودة المنتج والالتزام بالمواصفات وتقديم خدمة توريد دقيقة.</p>
+<div class="feature-list"><div class="feature"><i>◆</i> معمل مواد وضبط جودة</div><div class="feature"><i>◆</i> مضخات حتى 66 متر</div><div class="feature"><i>◆</i> شاحنات خلط ونقل</div><div class="feature"><i>◆</i> فرق عمل مؤهلة</div></div></div>
+<div class="values"><div class="value"><b>جودة موثوقة</b><span>متابعة المواد والخلطات والاختبارات قبل وبعد التوريد.</span></div><div class="value"><b>جاهزية تشغيلية</b><span>معدات متنوعة لدعم احتياجات المشاريع المختلفة.</span></div><div class="value"><b>خدمة ميدانية</b><span>إشراف فني في مواقع الصب وفق متطلبات المشروع.</span></div><div class="value"><b>حلول مرنة</b><span>إمكانية إعداد خلطات مخصصة حسب طلب العميل.</span></div></div>
+</div></div></section>
+<section class="equipment" id="equipment"><div class="container">
+<div class="section-head"><div class="kicker">الإمكانات والمعدات</div><h2>أسطول ومعدات المصنع</h2><p>نظرة على المعدات المتاحة لدعم عمليات إنتاج ونقل وضخ الخرسانة الجاهزة.</p></div>
+<div class="toolbar"><strong id="count">إجمالي المعدات</strong><input id="search" placeholder="ابحث باسم المعدة أو الماركة..." aria-label="بحث عن معدة"></div>
+<div class="table-wrap"><table><thead><tr><th>الكمية</th><th>المعدة</th><th>الماركة</th><th>السعة / المواصفة</th><th>التفاصيل</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<details class="admin"><summary>إدارة قائمة المعدات (إضافة / تعديل / حذف / استيراد وتصدير)</summary>
+<div class="form-grid">
+<div><label for="qty">الكمية</label><input id="qty" type="number" min="0" value="1"></div><div><label for="name">اسم المعدة</label><input id="name" placeholder="مثال: مضخة خرسانة"></div><div><label for="brand">الماركة</label><input id="brand" placeholder="اختياري"></div><div><label for="spec">السعة / المواصفة</label><input id="spec" placeholder="مثال: 42 m"></div><div style="grid-column:span 2"><label for="notes">التفاصيل</label><input id="notes" placeholder="ملاحظات إضافية"></div>
+</div><div class="form-actions"><button class="btn" id="save">إضافة المعدة</button><button class="small-btn" id="cancel" type="button">إلغاء التعديل</button><button class="small-btn" id="export" type="button">تصدير CSV</button><label class="small-btn" style="display:inline-flex;align-items:center;gap:8px">استيراد CSV<input id="csv" type="file" accept=".csv,text/csv" hidden></label></div><p id="status" style="font-size:12px;color:var(--muted)"></p>
+</details>
+</div></section>
+<section id="quality"><div class="container">
+<div class="section-head"><div class="kicker">الجودة والالتزام</div><h2>الجودة جزء من كل عملية</h2><p>تتم متابعة جودة المواد والخلطات من مرحلة الاختيار وحتى الاختبارات والتسليم في مواقع الصب.</p></div>
+<div class="cert-grid">
+<div class="cert"><div class="symbol">✓</div><h3>ضبط جودة ومعمل مواد</h3><p>متابعة وفحص المواد والخلطات وفق إجراءات الجودة المعتمدة بالمصنع.</p></div>
+<div class="cert"><div class="symbol">◈</div><h3>اختبارات ومتابعة</h3><p>التحقق من خصائص الخرسانة ومتابعة متطلبات المشروع قبل وبعد التوريد.</p></div>
+<div class="cert"><div class="symbol">⌁</div><h3>إشراف فني ميداني</h3><p>دعم عمليات الصب بالموقع ومتابعة متطلبات التوريد والتشغيل.</p></div>
 </div>
-
-
-  </div>
-</div>
-
-          <ul class="muted" style="margin:0; padding:0 18px; line-height:2;">
-            <li>أحدث المعدات والآليات والخلطات والمضخات.</li>
-            <li>القدرة على توريد الخرسانة للمشاريع حسب الإجراءات التشغيلية.</li>
-            <li>إمكانية إعداد خلطات مخصصة حسب طلب العميل.</li>
-            <li>ضبط جودة ومعمل مواد لمتابعة الاختبارات قبل وبعد التسليم.</li>
-            <li>إشراف فني في مواقع الصب مع مضخات الخرسانة.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- EQUIPMENT -->
-    <div id="equipment" class="section">
-      <div class="card">
-        <h3 style="margin-bottom:6px;">قائمة المعدات (قابلة للتعديل والرفع)</h3>
-        <div class="muted">يمكنك إضافة/حذف/تعديل السجلات. البيانات تُحفظ داخل المتصفح. كما يمكنك رفع CSV أو تصدير CSV.</div>
-
-        <div class="split" style="margin-top:14px;">
-          <!-- Form -->
-          <div>
-            <h3 style="margin:0 0 10px;">إضافة سجل معدات</h3>
-
-            <label>الكمية</label>
-            <input id="eqQty" type="number" min="0" step="1" placeholder="مثال: 2"/>
-
-            <label>نوع/وصف المعدة</label>
-            <input id="eqName" placeholder="مثال: Central mixing Batching plant"/>
-
-            <label>الماركة/الشركة المصنعة (اختياري)</label>
-            <input id="eqBrand" placeholder="مثال: LIEBHERR / SCHWING"/>
-
-            <label>الطول/السعة/المواصفة (اختياري)</label>
-            <input id="eqSpec" placeholder="مثال: 66 m أو 12 m3 أو ..."/>
-
-            <label>ملاحظات (اختياري)</label>
-            <textarea id="eqNotes" placeholder="مثال: مضخة خرسانة بمدى وصول ..."></textarea>
-
-            <div class="row" style="margin-top:12px;">
-              <button id="addEq">إضافة/تحديث</button>
-              <button id="clearAll" class="danger" type="button">مسح الكل</button>
-            </div>
-
-            <div class="notice">
-              **مفتاح التحديث:** إذا أدخلت نفس (الاسم + الماركة + المواصفة) سيتم تحديث السجل بدل إضافة سجل جديد.
-            </div>
-          </div>
-
-          <!-- Upload & Table -->
-          <div>
-            <div class="toolbar">
-              <div class="pill" id="countPill">السجلات: 0</div>
-              <input id="search" placeholder="بحث في الاسم/الماركة/المواصفة..."/>
-              <button class="secondary" id="exportCsv" type="button">تصدير CSV</button>
-            </div>
-
-            <div class="twoCols" style="align-items:end;">
-              <div>
-                <label style="margin-top:0;">رفع CSV</label>
-                <input id="csvFile" type="file" accept=".csv,text/csv"/>
-                <div class="muted" style="margin-top:6px;">
-                  الأعمدة المطلوبة بالترتيب:
-                  <br/>qty,name,brand,spec,notes
-                </div>
-              </div>
-              <div>
-                <button class="secondary" id="uploadCsv" type="button" style="width:100%; margin-top:8px;">
-                  رفع ومعالجة CSV
-                </button>
-                <div class="muted" style="margin-top:8px;">
-                  مثال سطر:
-                  <br/>2,LIEBHERR Central mixing Batching plant,LIEBHERR,,""
-                </div>
-              </div>
-            </div>
-
-            <div class="tableWrap" style="margin-top:12px;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>الكمية</th>
-                    <th>اسم المعدة</th>
-                    <th>الماركة</th>
-                    <th>المواصفة</th>
-                    <th>ملاحظات</th>
-                    <th>إجراء</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody"></tbody>
-              </table>
-            </div>
-
-            <div id="status" class="muted" style="margin-top:10px;"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CONTACT -->
-    <div id="contact" class="section">
-      <div class="card">
-        <h3>التواصل</h3>
-
-        <div class="contactGrid" style="margin-top:12px;">
-          <div class="kv">
-            <div class="k">العنوان</div>
-            <div class="v">
-              المدينة المنورة - المنطقة الصناعية - طريق ينبع القديم
-              <div class="muted" style="margin-top:6px;">
-                حي أبو مرخّه - شارع عمرو بن فلان الأنصاري
-              </div>
-            </div>
-          </div>
-
-          <div class="kv">
-            <div class="k">الهاتف</div>
-            <div class="v">0148234444</div>
-          </div>
-
-          <div class="kv">
-            <div class="k">فاكس</div>
-            <div class="v">0148221700</div>
-          </div>
-
-          <div class="kv">
-            <div class="k">الجوال</div>
-            <div class="v">0595314444 - 0563358990</div>
-          </div>
-
-          <div class="kv">
-            <div class="k">البريد الإلكتروني</div>
-            <div class="v">namixfactory@gmail.com</div>
-          </div>
-
-          <div class="kv">
-            <div class="k">المواقع الاجتماعية</div>
-            <div class="v">
-              TikTok: namix.sa
-              <div class="muted" style="margin-top:6px;">Snapchat: namixsa</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="footer">
-      تم إنشاء صفحة NAMIX Profile & Equipment حسب بيانات المصنع. 
-      <br/>يمكنني تعديلها حسب صورك/شعاراتك وإضافة شهادات/نماذج تدريب/تقارير.
-    </div>
-  </div>
-
-  <script>
-    // ---------- Equipment storage ----------
-    const STORAGE_KEY = "namix_equipment_v1";
-
-    function loadEquip(){
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-      catch(e){ return []; }
-    }
-    function saveEquip(arr){
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-    }
-    function keyOf(r){
-      return [r.name, r.brand, r.spec].map(x => String(x ?? "").trim()).join("|");
-    }
-    function escapeHtml(s){
-      return String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
-        .replaceAll('"',"&quot;").replaceAll("'","&#039;");
-    }
-
-    // seed with provided equipment list if empty
-    function seedIfEmpty(){
-      const cur = loadEquip();
-      if(cur.length > 0) return;
-
-      const seed = [
-        {qty:2, name:"Central mixing Batching plant", brand:"O.CUOGHI", spec:"", notes:"محطة خلط مركزية كووجي"},
-        {qty:1, name:"Central mixing Batching plant", brand:"LIEBHERR", spec:"", notes:"محطة خلط مركزية ليبهير"},
-        {qty:1, name:"Central mixing Batching plant", brand:"KIFAH", spec:"", notes:"محطة خلط مركزية الكفاِح"},
-        {qty:2, name:"concrete pump", brand:"SCHWING", spec:"36 m", notes:"مضخة خرسانة شوينغ بطول 36 متر"},
-        {qty:2, name:"concrete pump", brand:"SCHWING", spec:"42 m", notes:"مضخة خرسانة شوينغ بطول 42 متر"},
-        {qty:1, name:"concrete pump", brand:"SCHWING", spec:"47 m", notes:"مضخة خرسانة شوينغ بطول 47 متر"},
-        {qty:1, name:"concrete pump", brand:"SCHWING", spec:"56 m", notes:"مضخة خرسانة شوينغ بطول 56 متر"},
-        {qty:1, name:"concrete pump", brand:"JUNJIN", spec:"37 m", notes:"مضخة خرسانة جونجين بطول 37 متر"},
-        {qty:1, name:"concrete pump", brand:"ZOOMLION", spec:"66 m", notes:"مضخة خرسانة زومليون بطول 66 متر"},
-        {qty:45, name:"Concrete Mixer Trucks", brand:"", spec:"12 m3", notes:"شاحنات خلط ونقل الخرسانة سعة 12 م3"},
-        {qty:4, name:"Loaders", brand:"Caterpillar", spec:"", notes:"شّيوﻻت نوع كاتر بلر"},
-        {qty:3, name:"Flake Ice Plant for Concrete Cooling", brand:"", spec:"", notes:"محطة إنتاج الثلج الرقائقي لتبريد الخرسانة"}
-      ];
-
-      // normalize keys
-      saveEquip(seed);
-    }
-
-    // ---------- CSV parse (simple, supports quotes a bit) ----------
-    function parseCSV(text){
-      // Minimal CSV parser: handles commas + quoted values.
-      const rows = [];
-      let cur = "", inQ = false, arr = [];
-      const pushCell = () => { arr.push(cur); cur = ""; };
-      for(let i=0;i<text.length;i++){
-        const ch = text[i];
-        if(ch === '"' ){
-          if(inQ && text[i+1] === '"'){ cur += '"'; i++; }
-          else inQ = !inQ;
-        } else if(ch === ',' && !inQ){
-          pushCell();
-        } else if((ch === '\n' || ch === '\r') && !inQ){
-          if(ch === '\r' && text[i+1] === '\n') i++;
-          // end line
-          pushCell();
-          if(arr.some(x => String(x).trim() !== "")) rows.push(arr.map(x => String(x).trim()));
-          arr = [];
-          cur = "";
-        } else {
-          cur += ch;
-        }
-      }
-      // last line
-      if(cur.length || arr.length){
-        pushCell();
-        if(arr.some(x => String(x).trim() !== "")) rows.push(arr.map(x => String(x).trim()));
-      }
-      return rows;
-    }
-
-    function normalizeRecord(obj){
-      const qty = Number(obj.qty);
-      const name = String(obj.name ?? "").trim();
-      const brand = String(obj.brand ?? "").trim();
-      const spec = String(obj.spec ?? "").trim();
-      const notes = String(obj.notes ?? "").trim();
-      if(!name) return null;
-      return { qty: Number.isFinite(qty) ? qty : 0, name, brand, spec, notes };
-    }
-
-    function render(){
-      const data = loadEquip();
-      const q = (document.getElementById("search").value || "").trim().toLowerCase();
-      const tbody = document.getElementById("tbody");
-      const countPill = document.getElementById("countPill");
-      const status = document.getElementById("status");
-
-      let filtered = data;
-      if(q){
-        filtered = data.filter(r =>
-          (r.name||"").toLowerCase().includes(q) ||
-          (r.brand||"").toLowerCase().includes(q) ||
-          (r.spec||"").toLowerCase().includes(q) ||
-          (r.notes||"").toLowerCase().includes(q)
-        );
-      }
-      countPill.textContent = "السجلات: " + data.length;
-
-      tbody.innerHTML = "";
-      if(filtered.length === 0){
-        tbody.innerHTML = `<tr><td colspan="6" class="muted">لا توجد نتائج.</td></tr>`;
-        status.textContent = q ? "لا توجد نتائج حسب البحث." : "";
-        return;
-      }
-      status.textContent = "";
-
-      filtered.forEach((r) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${escapeHtml(r.qty)}</td>
-          <td>${escapeHtml(r.name)}</td>
-          <td>${escapeHtml(r.brand)}</td>
-          <td>${escapeHtml(r.spec)}</td>
-          <td>${escapeHtml(r.notes)}</td>
-          <td>
-            <button class="danger" data-key="${escapeHtml(keyOf(r))}" style="padding:8px 10px;">
-              حذف
-            </button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function addOrUpdate(){
-      const qty = Number(document.getElementById("eqQty").value);
-      const name = document.getElementById("eqName").value.trim();
-      const brand = document.getElementById("eqBrand").value.trim();
-      const spec = document.getElementById("eqSpec").value.trim();
-      const notes = document.getElementById("eqNotes").value.trim();
-
-      if(!name){
-        alert("أدخل اسم المعدة.");
-        return;
-      }
-
-      const data = loadEquip();
-      const rec = normalizeRecord({qty, name, brand, spec, notes});
-      if(!rec) return;
-
-      const k = keyOf(rec);
-      const idx = data.findIndex(x => keyOf(x) === k);
-      if(idx >= 0) data[idx] = rec;
-      else data.push(rec);
-
-      saveEquip(data);
-      document.getElementById("eqQty").value = "";
-      document.getElementById("eqName").value = "";
-      document.getElementById("eqBrand").value = "";
-      document.getElementById("eqSpec").value = "";
-      document.getElementById("eqNotes").value = "";
-      render();
-    }
-
-    function clearAll(){
-      if(!confirm("تأكيد مسح جميع بيانات المعدات؟")) return;
-      saveEquip([]);
-      render();
-    }
-
-    async function uploadCSV(){
-      const fileInput = document.getElementById("csvFile");
-      const status = document.getElementById("status");
-      const file = fileInput.files && fileInput.files[0];
-      if(!file){ alert("اختر ملف CSV أولاً."); return; }
-
-      const text = await file.text();
-      const rows = parseCSV(text);
-
-      if(rows.length === 0){
-        alert("ملف CSV فارغ أو غير صحيح.");
-        return;
-      }
-
-      // detect header
-      const first = rows[0].map(x => String(x).toLowerCase());
-      const hasHeader = first.includes("qty") || first.includes("name");
-
-      let startIdx = hasHeader ? 1 : 0;
-
-      const data = loadEquip();
-      let added = 0, updated = 0, skipped = 0;
-
-      for(let i=startIdx;i<rows.length;i++){
-        const cols = rows[i];
-        // expect: qty,name,brand,spec,notes
-        const obj = {
-          qty: cols[0],
-          name: cols[1],
-          brand: cols[2],
-          spec: cols[3],
-          notes: cols[4]
-        };
-        const rec = normalizeRecord(obj);
-        if(!rec){ skipped++; continue; }
-
-        const k = keyOf(rec);
-        const idx = data.findIndex(x => keyOf(x) === k);
-        if(idx >= 0){ data[idx] = rec; updated++; }
-        else { data.push(rec); added++; }
-      }
-
-      saveEquip(data);
-      render();
-      status.textContent = `تم الاستيراد. مضافة: ${added} • محدثة: ${updated} • متجاهلة: ${skipped}`;
-      alert("تم استيراد البيانات بنجاح.");
-      fileInput.value = "";
-    }
-
-    function exportCSV(){
-      const data = loadEquip();
-      const header = ["qty","name","brand","spec","notes"];
-
-      const lines = [header.join(",")];
-      for(const r of data){
-        const row = [
-          String(r.qty ?? ""),
-          String(r.name ?? ""),
-          String(r.brand ?? ""),
-          String(r.spec ?? ""),
-          String(r.notes ?? "")
-        ].map(cell => {
-          const s = cell.replaceAll('"','""');
-          return (s.includes(",") || s.includes("\n") || s.includes('"')) ? `"${s}"` : s;
-        });
-        lines.push(row.join(","));
-      }
-
-      const blob = new Blob([lines.join("\n")], {type:"text/csv;charset=utf-8;"});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "namix_equipment_export.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    // init
-    seedIfEmpty();
-    render();
-
-    document.getElementById("addEq").addEventListener("click", addOrUpdate);
-    document.getElementById("clearAll").addEventListener("click", clearAll);
-    document.getElementById("uploadCsv").addEventListener("click", uploadCSV);
-    document.getElementById("exportCsv").addEventListener("click", exportCSV);
-    document.getElementById("search").addEventListener("input", render);
-
-    document.getElementById("tbody").addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-key]");
-      if(!btn) return;
-      const k = btn.getAttribute("data-key");
-      const data = loadEquip().filter(x => keyOf(x) !== k);
-      saveEquip(data);
-      render();
-    });
-  </script>
-</body>
-</html>
+<p style="font-size:12px;color:var(--muted);margin-top:16px">يمكن إضافة صور شهادات ISO أو تراخيص الجودة هنا بعد تزويدنا بالنسخ المعتمدة.</p>
+</div></section>
+<section class="contact" id="contact"><div class="container">
+<div class="section-head"><div class="kicker">يسعدنا تواصلكم</div><h2>لنتحدث عن مشروعكم القادم</h2><p>تواصلوا مع فريق NAMIX للاستفسارات وطلبات التوريد.</p></div>
+<div class="contact-grid">
+<div class="contact-card"><small>العنوان</small><b>المدينة المنورة – المنطقة الصناعية – طريق ينبع القديم<br>حي أبو مرخة – شارع عمرو بن فلان الأنصاري</b></div>
+<div class="contact-card"><small>الهاتف</small><b><a href="tel:0148234444" dir="ltr">014 823 4444</a></b></div>
+<div class="contact-card"><small>الجوال</small><b><a href="tel:0595314444" dir="ltr">059 531 4444</a> · <a href="tel:0563358990" dir="ltr">056 335 8990</a></b></div>
+<div class="contact-card"><small>البريد الإلكتروني</small><b><a href="mailto:namixfactory@gmail.com">namixfactory@gmail.com</a></b></div>
+<div class="contact-card"><small>الفاكس</small><b dir="ltr">014 822 1700</b></div>
+<div class="contact-card"><small>حسابات التواصل</small><b>TikTok: namix.sa<br>Snapchat: namixsa</b></div>
+</div></div></section>
+</main>
+<footer>© NAMIX Concrete Factory — مصنع نعيم للبناء للخرسانة الجاهزة</footer>
+<script>
+const KEY='namix_equipment_v2';
+const initial=[
+{qty:2,name:'محطة خلط مركزية',brand:'O.CUOGHI',spec:'',notes:'محطة خلط مركزية كووجي'},
+{qty:1,name:'محطة خلط مركزية',brand:'LIEBHERR',spec:'',notes:'محطة خلط مركزية ليبهير'},
+{qty:1,name:'محطة خلط مركزية',brand:'KIFAH',spec:'',notes:'محطة خلط مركزية الكفاح'},
+{qty:2,name:'مضخة خرسانة',brand:'SCHWING',spec:'36 m',notes:'مضخة خرسانة بطول 36 متر'},
+{qty:2,name:'مضخة خرسانة',brand:'SCHWING',spec:'42 m',notes:'مضخة خرسانة بطول 42 متر'},
+{qty:1,name:'مضخة خرسانة',brand:'SCHWING',spec:'47 m',notes:'مضخة خرسانة بطول 47 متر'},
+{qty:1,name:'مضخة خرسانة',brand:'SCHWING',spec:'56 m',notes:'مضخة خرسانة بطول 56 متر'},
+{qty:1,name:'مضخة خرسانة',brand:'JUNJIN',spec:'37 m',notes:'مضخة خرسانة بطول 37 متر'},
+{qty:1,name:'مضخة خرسانة',brand:'ZOOMLION',spec:'66 m',notes:'مضخة خرسانة بطول 66 متر'},
+{qty:45,name:'شاحنة خلط ونقل الخرسانة',brand:'',spec:'12 m³',notes:'شاحنات خلط ونقل الخرسانة'},
+{qty:4,name:'شيول',brand:'Caterpillar',spec:'',notes:'شيولات كاتربيلر'},
+{qty:3,name:'محطة إنتاج الثلج الرقائقي',brand:'',spec:'',notes:'لتبريد الخرسانة'}
+];
+let data;try{data=JSON.parse(localStorage.getItem(KEY)||'null')||initial}catch(e){data=initial}
+let editing=-1;
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function render(){const q=$('search').value.trim().toLowerCase();const rows=data.map((r,i)=>({...r,i})).filter(r=>[r.name,r.brand,r.spec,r.notes].join(' ').toLowerCase().includes(q));$('count').textContent=`${data.length} نوع / سجل من المعدات`; $('tbody').innerHTML=rows.length?rows.map(r=>`<tr><td class="qty">${safe(r.qty)}</td><td><b>${safe(r.name)}</b></td><td>${safe(r.brand)||'—'}</td><td>${safe(r.spec)||'—'}</td><td>${safe(r.notes)||'—'}<div style="margin-top:7px;display:flex;gap:6px"><button class="small-btn" data-edit="${r.i}">تعديل</button><button class="small-btn delete" data-delete="${r.i}">حذف</button></div></td></tr>`).join(''):`<tr><td colspan="5" style="text-align:center;color:#777">لا توجد نتائج مطابقة.</td></tr>`}
+function reset(){editing=-1;$('qty').value=1;$('name').value=$('brand').value=$('spec').value=$('notes').value='';$('save').textContent='إضافة المعدة'}
+$('save').onclick=()=>{const r={qty:Math.max(0,Number($('qty').value)||0),name:$('name').value.trim(),brand:$('brand').value.trim(),spec:$('spec').value.trim(),notes:$('notes').value.trim()};if(!r.name){$('status').textContent='يرجى كتابة اسم المعدة.';return}if(editing<0)data.push(r);else data[editing]=r;persist();render();reset();$('status').textContent='تم حفظ البيانات.'};
+$('cancel').onclick=reset;$('search').addEventListener('input',render);
+$('tbody').addEventListener('click',e=>{const ed=e.target.dataset.edit,del=e.target.dataset.delete;if(ed!==undefined){editing=Number(ed);const r=data[editing];$('qty').value=r.qty;$('name').value=r.name;$('brand').value=r.brand;$('spec').value=r.spec;$('notes').value=r.notes;$('save').textContent='حفظ التعديلات';document.querySelector('.admin').open=true;document.querySelector('.admin').scrollIntoView({behavior:'smooth',block:'center'})}if(del!==undefined&&confirm('هل تريد حذف هذا السجل؟')){data.splice(Number(del),1);persist();render();reset()}});
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+$('export').onclick=()=>{const csv=['qty,name,brand,spec,notes',...data.map(r=>[r.qty,r.name,r.brand,r.spec,r.notes].map(csvCell).join(','))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='namix-equipment.csv';a.click();URL.revokeObjectURL(a.href)};
+$('csv').onchange=async e=>{const f=e.target.files[0];if(!f)return;const text=await f.text();const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);let added=0;for(let line of lines.slice(/^qty\s*,/i.test(lines[0])?1:0)){const cols=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)?.map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'))||[];if(!cols[1])continue;data.push({qty:Number(cols[0])||0,name:cols[1],brand:cols[2]||'',spec:cols[3]||'',notes:cols[4]||''});added++}persist();render();$('status').textContent=`تم استيراد ${added} سجل.`;e.target.value=''};
+$('menu').onclick=()=>$('nav').classList.toggle('open');document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
+render();
+</script>
+</body></html>
